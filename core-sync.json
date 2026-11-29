@@ -1,0 +1,22 @@
+{
+  "$comment": "What this site takes from jump-jump-go-core (tools/sync_from_core.py). Don't edit those files by hand: change them in core.",
+  "icons": {
+    "rounded-512.png": "assets/icon-512.png",
+    "apple-touch-icon.png": "assets/apple-touch-icon.png",
+    "favicon-32.png": "assets/favicon.png"
+  },
+  "screenshots": [
+    { "from": "flag-clean.webp", "to": "assets/hero.webp", "width": 1600, "crop": [0.07, 0.28, 1, 1] },
+    { "from": "chests.webp", "to": "assets/shot-chests.webp" },
+    { "from": "flag.webp", "to": "assets/shot-flag.webp" },
+    { "from": "menu.webp", "to": "assets/shot-menu.webp" }
+  ],
+  "pieces": {
+    "dir": "assets/pieces",
+    "height": 200,
+    "looks": ["man", "king", "pawn", "knight", "bishop", "rook", "queen", "monarch", "scout-metal3", "spy", "sniper", "wizard-charge2", "man-tier3", "man-reeded", "chest"],
+    "grid": ["man", "king", "pawn", "knight", "bishop", "rook", "queen", "monarch", "scout-metal3", "spy", "sniper", "wizard-charge2"]
+  },
+  "og": { "background": "challenge-clean.webp", "title": "Jump Jump Go", "subtitle": "Checkers on a board with no edges", "to": "assets/og.jpg" },
+  "sections": ["levels", "pieces"]
+}

@@ -1,0 +1,48 @@
+name: Sync from core
+
+# jump-jump-go-core is the single source of the game's icons, screenshots, piece pictures and text.
+# This rebuilds what the site takes from it (core-sync.json, tools/sync_from_core.py) and commits
+# any change to main, which GitHub Pages then serves. It runs when core changes (core's "Notify
+# consumers" sends core-updated), every day as a backup, and from the Run workflow button.
+# CORE_READ_TOKEN: a fine-grained token with Contents: read on Jump-Jump-Go/jump-jump-go-core.
+on:
+  repository_dispatch:
+    types: [core-updated]
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-from-core
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out core
+        uses: actions/checkout@v4
+        with:
+          repository: Jump-Jump-Go/jump-jump-go-core
+          token: ${{ secrets.CORE_READ_TOKEN }}
+          path: core-src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pillow
+      - name: Rebuild the files that come from core
+        run: python3 tools/sync_from_core.py core-src
+      - name: Commit and push any change
+        run: |
+          rm -rf core-src
+          if [ -z "$(git status --porcelain)" ]; then echo "Already up to date with core."; exit 0; fi
+          core=$(git ls-remote "https://x-access-token:${{ secrets.CORE_READ_TOKEN }}@github.com/Jump-Jump-Go/jump-jump-go-core" HEAD | cut -c1-7)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Sync from core ($core)"
+          git push
