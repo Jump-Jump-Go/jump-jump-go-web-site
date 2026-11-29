@@ -103,7 +103,7 @@ def sync_og():
 # ---------- text sections ----------
 
 WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
-ORDER = ['captureAll', 'crowns', 'chests', 'flag', 'line', 'army', 'chessKing', 'capture', 'encircle']
+ORDER = ['captureAll', 'crowns', 'chests', 'flag', 'line', 'army', 'king', 'chessKing', 'capture', 'encircle']
 
 
 def examples(strings, key):
