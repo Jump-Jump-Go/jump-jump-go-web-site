@@ -206,3 +206,6 @@ footer { margin-top: 56px; padding: 26px 20px 40px; text-align: center; border-t
   .pieces img { height: 76px; }
   section { padding-top: 44px; }
 }
+
+/* the game's coin (from core): inline with text, on the baseline */
+img.coin, .split img.coin { display: inline; height: 1.15em; width: auto; vertical-align: -0.22em; margin: 0 0.04em; border: 0; border-radius: 0; }
