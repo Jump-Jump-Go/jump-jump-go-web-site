@@ -209,3 +209,19 @@ footer { margin-top: 56px; padding: 26px 20px 40px; text-align: center; border-t
 
 /* the game's coin (from core): inline with text, on the baseline */
 img.coin, .split img.coin { display: inline; height: 1.15em; width: auto; vertical-align: -0.22em; margin: 0 0.04em; border: 0; border-radius: 0; }
+
+/* privacy and support pages */
+.doc { max-width: 720px; padding-top: 28px; }
+.doc-home { margin: 0 0 18px; }
+.doc-home a { display: inline-flex; align-items: center; gap: 12px; color: var(--text); font-weight: 700; font-size: 20px; }
+.doc-home .app-icon { width: 56px; height: 56px; border-radius: 13px; box-shadow: none; }
+.doc h1 { text-align: left; font-size: clamp(32px, 5vw, 42px); }
+.doc h2 { text-align: left; margin-top: 32px; font-size: 24px; }
+.doc p, .doc li, .doc dd { color: #c5cad4; }
+.doc ul { padding-left: 20px; }
+.doc li { margin: 6px 0; }
+.doc b, .doc dt { color: var(--text); }
+.sub-left { color: var(--muted); }
+.faq dt { margin-top: 14px; font-weight: 700; }
+.faq dd { margin: 4px 0 0; }
+.links { margin: 0 0 8px; }
