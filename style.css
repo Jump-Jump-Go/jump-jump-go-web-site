@@ -225,3 +225,24 @@ img.coin, .split img.coin { display: inline; height: 1.15em; width: auto; vertic
 .faq dt { margin-top: 14px; font-weight: 700; }
 .faq dd { margin: 4px 0 0; }
 .links { margin: 0 0 8px; }
+
+/* contact form (support page) */
+.contact { display: grid; gap: 14px; margin-top: 18px; padding: 20px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255, 255, 255, 0.03); }
+.contact .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.contact label { display: grid; gap: 6px; font-weight: 600; color: var(--text); font-size: 15px; }
+.contact .req, .contact .count { font-weight: 400; color: var(--muted); font-size: 13px; }
+.contact .count { justify-self: end; margin-top: -24px; }
+.contact input, .contact textarea {
+  width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+  background: #0f131b; color: var(--text); font: inherit; font-weight: 400;
+}
+.contact textarea { resize: vertical; min-height: 110px; }
+.contact input:focus, .contact textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.contact .btn { justify-self: start; cursor: pointer; font: inherit; }
+.contact .btn:disabled { opacity: 0.6; cursor: wait; }
+.contact .fine { margin: 0; font-size: 13px; color: var(--muted); }
+.contact .status { margin: 0; min-height: 1.2em; }
+.contact .status.ok { color: var(--green); }
+.contact .status.err { color: #fca5a5; }
+.trap { position: absolute; left: -5000px; }
+@media (max-width: 560px) { .contact .row { grid-template-columns: 1fr; } }

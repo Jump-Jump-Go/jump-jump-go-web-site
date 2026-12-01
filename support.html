@@ -18,8 +18,21 @@
     <h1>Support</h1>
     <p class="sub-left">Jump Jump Go is checkers on a board with no edges, for iPhone, iPad and Mac.</p>
 
-    <h2>Contact us</h2>
-    <p>Join the Jump Jump Go mailing list with the sign-up form on this page, then reply to any of our emails: your message comes straight to us. We read everything and answer questions, bug reports and ideas.</p>
+    <h2 id="contact">Contact us</h2>
+    <p>Questions, bug reports and ideas are all welcome. We read every message and reply by email.</p>
+    <form class="contact" id="contact-form" method="post" target="_blank" novalidate
+          action="https://work.us14.list-manage.com/subscribe/post?u=345ee927072f04ab8f8e878ae&amp;id=510ec160a0&amp;f_id=003243e0f0">
+      <div class="row">
+        <label>Email <span class="req">(required)</span><input type="email" name="EMAIL" autocomplete="email" required></label>
+        <label>First name<input type="text" name="FNAME" autocomplete="given-name"></label>
+      </div>
+      <label>Message <span class="count" id="contact-count">0 / 255</span><textarea name="MESSAGE" rows="5" maxlength="255" required></textarea></label>
+      <!-- Mailchimp's bot trap: people never see or fill this in -->
+      <div class="trap" aria-hidden="true"><input type="text" name="b_345ee927072f04ab8f8e878ae_510ec160a0" tabindex="-1" value=""></div>
+      <p class="fine">Sending a message adds your email to our Jump Jump Go mailing list so we can reply; you can unsubscribe at any time. See our <a href="privacy.html">privacy policy</a>.</p>
+      <button class="btn primary" type="submit">Send message</button>
+      <p class="status" id="contact-status" role="status" aria-live="polite"></p>
+    </form>
 
     <h2>How to play</h2>
     <ul>
@@ -50,5 +63,38 @@
     <p class="links"><a href="./">Home</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="https://jump-jump-go.app/">Get the app</a></p>
     <p class="small">© 2026 Velpeo, LLC</p>
   </footer>
+  <script>
+  // Sends the form to Mailchimp's JSONP endpoint, so the answer shows on this page (without
+  // JavaScript the form still posts to Mailchimp in a new tab).
+  (function () {
+    var form = document.getElementById('contact-form');
+    var status = document.getElementById('contact-status');
+    var msg = form.elements.MESSAGE, count = document.getElementById('contact-count');
+    msg.addEventListener('input', function () { count.textContent = msg.value.length + ' / 255'; });
+    function show(text, ok) { status.textContent = text; status.className = 'status ' + (ok ? 'ok' : 'err'); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = form.elements.EMAIL.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return show('Please enter a valid email address.', false);
+      if (!msg.value.trim()) return show('Please write a message.', false);
+      var button = form.querySelector('button');
+      button.disabled = true; show('Sending…', true);
+      var cb = 'mcContact' + Date.now(), script = document.createElement('script');
+      var params = new URLSearchParams(new FormData(form)); params.set('c', cb);
+      var timer = setTimeout(function () { done(null); }, 15000);
+      function done(r) {
+        clearTimeout(timer); delete window[cb]; script.remove(); button.disabled = false;
+        if (r && r.result === 'success') { form.reset(); count.textContent = '0 / 255'; return show('Thanks, your message was sent. Please check your inbox: you may need to confirm your email before we can reply.', true); }
+        var text = r && r.msg ? String(r.msg).replace(/<[^>]*>/g, '').replace(/^\d+ - /, '') : '';
+        if (/already subscribed/i.test(text)) return show('You’re already on our list, so this form can’t pass your message on. Please reply to any email from us instead.', false);
+        show(text || 'Sorry, the message couldn’t be sent. Please try again in a moment.', false);
+      }
+      window[cb] = done;
+      script.src = form.action.replace('/subscribe/post?', '/subscribe/post-json?') + '&' + params.toString();
+      script.onerror = function () { done(null); };
+      document.body.appendChild(script);
+    });
+  })();
+  </script>
 </body>
 </html>
